@@ -1,0 +1,19 @@
+# Scala/sbt build artifacts
+/target/
+/project/target/
+/project/project/
+
+# Metals/Bloop IDE metadata
+.bloop/
+.metals/
+
+# sbt and Ivy caches
+/.sbt/
+/.ivy2/
+/build/
+
+# IDE specific files
+.idea
+*.iml
+*.iws
+.DS_Store

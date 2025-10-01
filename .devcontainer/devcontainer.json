@@ -1,0 +1,22 @@
+{
+    "name": "Scala (sbt)",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.remote-repositories",
+                "scalameta.metals",
+                "scala-lang.scala",
+                "esbenp.prettier-vscode",
+                "vscjava.vscode-java-pack"
+            ]
+        }
+    },
+    "forwardPorts": [
+        8080
+    ],
+    "postCreateCommand": "sbt compile",
+    "remoteUser": "vscode"
+}
