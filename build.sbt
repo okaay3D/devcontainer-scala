@@ -1,4 +1,4 @@
-val scala3Version = "3.4.1" // Or a newer version, if available
+val scala3Version = "3.7.3" // Or a newer version, if available
 
 lazy val root = project
   .in(file("."))
@@ -8,5 +8,5 @@ lazy val root = project
 
     scalaVersion := scala3Version,
 
-    libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.18" % Test
+    libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test
   )
