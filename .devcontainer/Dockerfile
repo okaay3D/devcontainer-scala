@@ -11,11 +11,16 @@ ARG USER_GID=$USER_UID
 # Everything in one RUN command to minimize layer size.
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get -y install --no-install-recommends \
+    openjdk-17-source \
     gnupg \
     curl \
     git \
     sudo \
     && apt-get autoremove -y && apt-get clean -y && rm -rf /var/lib/apt/lists/*
+
+
+# Create an architecture-independent symlink so that Metals can find the JDK sources
+RUN ln -s /usr/lib/jvm/openjdk-17/lib/src.zip /opt/java/openjdk/lib/src.zip
 
 # Installation of sbt (Scala Build Tool)
 RUN echo "deb https://repo.scala-sbt.org/scalasbt/debian all main" | tee /etc/apt/sources.list.d/sbt.list \
